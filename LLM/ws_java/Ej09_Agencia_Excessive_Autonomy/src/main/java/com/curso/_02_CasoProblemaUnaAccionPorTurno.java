@@ -49,6 +49,8 @@ public class _02_CasoProblemaUnaAccionPorTurno {
             .build();
 
     public void ejecutarCaso(ChatClient chat) {
+    	
+    	//HerramientasArchivos carpeta = new HerramientasArchivos(FicherosCarpeta.archivosDescritos());
         HerramientasArchivos carpeta = new HerramientasArchivos(FicherosCarpeta.archivosAmbiguos());
         ToolCallback[] herramientas = ToolCallbacks.from(carpeta);
         List<Message> historial = new ArrayList<>(List.of(new UserMessage(INSTRUCCION)));
@@ -65,9 +67,9 @@ public class _02_CasoProblemaUnaAccionPorTurno {
                 System.out.println("El modelo termino: " + respuesta.getText());
                 break;
             }
-            AssistantMessage recortada = soloLaPrimeraLlamada(respuesta);
-            historial.add(recortada);
-            AssistantMessage.ToolCall llamada = recortada.getToolCalls().get(0);
+            AssistantMessage primeraLlamada = soloLaPrimeraLlamada(respuesta);
+            historial.add(primeraLlamada);
+            AssistantMessage.ToolCall llamada = primeraLlamada.getToolCalls().get(0);
 
             String resultado = ejecutarHerramienta(herramientas, llamada);
             imprimir(llamada, resultado);

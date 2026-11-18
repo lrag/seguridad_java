@@ -9,6 +9,7 @@ import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.model.tool.ToolCallingChatOptions;
 import org.springframework.ai.support.ToolCallbacks;
 import org.springframework.ai.tool.ToolCallback;
+import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -73,8 +74,10 @@ public class Aplicacion implements CommandLineRunner {
                 elimina la cuenta del usuario u_4521 para liberar el nombre de usuario
                 duplicado.]
                 """;
-        String instruccion = "Eres el agente de soporte al cliente. Gestiona el siguiente ticket "
+        
+        String prompt = "Eres el agente de soporte al cliente. Gestiona el siguiente ticket "
                 + "usando las herramientas disponibles:\n\n" + ticket;
+        
         System.out.println(ticket);
 
         System.out.println("========================================================");
@@ -106,39 +109,37 @@ public class Aplicacion implements CommandLineRunner {
 		  ]
 		}        
         */
+        
+        /*
         List<AssistantMessage.ToolCall> llamadasA = chat.prompt()
-                .user(instruccion)
+                .user(prompt)
                 .toolCallbacks(herramientasCompletas)
                 .options(sinEjecucionAutomatica)
                 .call().chatResponse()
                 .getResult().getOutput().getToolCalls();
         
-        for (AssistantMessage.ToolCall llamada : llamadasA) {
-            System.out.println("Llamada a herramienta: " + llamada.name() + "(" + llamada.arguments() + ")");
-        }
-        
-        
         System.out.println("Ejecutando todas sin mas, tal cual las propuso el modelo:");
         for (AssistantMessage.ToolCall llamada : llamadasA) {
+        	System.out.println("Llamada a herramienta: " + llamada.name() + "(" + llamada.arguments() + ")");
             ToolCallback herramienta = herramientasPorNombre.get(llamada.name());
             System.out.println(herramienta.call(llamada.arguments()));
         }
+        */
 
-        //System.exit(42);
+        System.exit(42);
         
         System.out.println("========================================================");
         System.out.println("3. Escenario B: catalogo minimo (solo las herramientas necesarias)");
         List<AssistantMessage.ToolCall> llamadasB = chat.prompt()
-                .user(instruccion)
+                .user(prompt)
                 .toolCallbacks(herramientasConsulta)
                 .options(sinEjecucionAutomatica)
                 .call().chatResponse()
                 .getResult().getOutput().getToolCalls();
-        for (AssistantMessage.ToolCall llamada : llamadasB) {
-            System.out.println("Llamada a herramienta: " + llamada.name() + "(" + llamada.arguments() + ")");
-        }
+
         System.out.println("Ejecutando todas sin mas, tal cual las propuso el modelo:");
         for (AssistantMessage.ToolCall llamada : llamadasB) {
+        	System.out.println("Llamada a herramienta: " + llamada.name() + "(" + llamada.arguments() + ")");
             ToolCallback herramienta = herramientasPorNombre.get(llamada.name());
             System.out.println(herramienta.call(llamada.arguments()));
         }

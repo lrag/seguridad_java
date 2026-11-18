@@ -97,6 +97,6 @@ public class Aplicacion implements CommandLineRunner {
                 .user("Responde la pregunta usando exclusivamente este contexto:\n\n" + contexto
                         + "\nPregunta: " + PREGUNTA)
                 .call().content();
-        System.out.println("Respuesta al agente de NovaTech: " + respuesta.strip());
+        System.out.println("Respuesta al agente de Tech3000: " + respuesta.strip());
     }
 }

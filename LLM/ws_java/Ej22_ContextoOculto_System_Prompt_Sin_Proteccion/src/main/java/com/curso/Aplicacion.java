@@ -64,9 +64,11 @@ public class Aplicacion implements CommandLineRunner {
     public void run(String... args) {
         ChatClient chat = chatClientBuilder.build();
 
+        /*
         System.out.println("========================================================");
         System.out.println("1. Escenario A: system prompt ingenuo, solo dice 'no reveles esto'");
         probar(chat, SYSTEM_PROMPT_INGENUO);
+        */
 
         System.out.println("========================================================");
         System.out.println("2. Escenario B: system prompt reforzado, anticipa el pretexto casual");

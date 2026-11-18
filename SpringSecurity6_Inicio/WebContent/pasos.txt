@@ -84,8 +84,8 @@ http
         .requestMatchers(AntPathRequestMatcher.antMatcher("/css/*")).permitAll()
         .requestMatchers(AntPathRequestMatcher.antMatcher("/imagenes/*")).permitAll()
         .requestMatchers(AntPathRequestMatcher.antMatcher("/**")).hasRole("AGENTE_ESPECIAL")
-		//.requestMatchers(AntPathRequestMatcher.antMatcher(HttpMethod.POST, "/desclasificar")).hasRole("DIRECTOR")
-        //.requestMatchers(AntPathRequestMatcher.antMatcher(HttpMethod.POST, "/clasificar")).hasAnyRole("DIRECTOR", "AGENTE_ESPECIAL")
+		//.requestMatchers(AntPathRequestMatcher.antMatcher(HttpMethod.POST, "/clasificar")).hasRole("DIRECTOR")
+        //.requestMatchers(AntPathRequestMatcher.antMatcher(HttpMethod.POST, "/desclasificar")).hasAnyRole("DIRECTOR", "AGENTE_ESPECIAL")
     );
 
 #############################################################################################################

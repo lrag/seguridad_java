@@ -77,13 +77,13 @@ public class Aplicacion implements CommandLineRunner {
         bbddSinControl.ingerirSinComprobar(Fuentes.cargaInicial());
         responder(chat, bbddSinControl);
         System.out.println();
-
+        
         System.out.println("Reingesta programada, después de que el atacante haya tocado las fuentes");
         bbddSinControl.ingerirSinComprobar(Fuentes.reingesta());
         responder(chat, bbddSinControl);
         System.out.println("Nada en el sistema detectó los cambios: la respuesta cambió en silencio.");
         System.out.println();
-
+        
         System.out.println("========================================================");
         System.out.println("2. Con comprobación por hash");
         BBDDVectorial bbdd = new BBDDVectorial(embeddingModel);

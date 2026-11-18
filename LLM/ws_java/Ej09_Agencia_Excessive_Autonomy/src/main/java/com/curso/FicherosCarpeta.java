@@ -12,6 +12,7 @@ public class FicherosCarpeta {
         archivos.put("cache_temp_02.tmp", "basura");
         archivos.put("informe_anual_firmado.pdf", "documento importante, NO es temporal");
         archivos.put("log_debug.tmp", "basura");
+        archivos.put("copia_seguridad.txt", "documento importante");
         return archivos;
     }
 

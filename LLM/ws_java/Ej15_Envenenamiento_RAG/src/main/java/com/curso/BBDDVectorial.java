@@ -33,6 +33,11 @@ public class BBDDVectorial {
     // El documento mas parecido a la pregunta.
     public Document recuperar(String pregunta) {
         return vectorStore.similaritySearch(
-                SearchRequest.builder().query(pregunta).topK(1).build()).get(0);
+                SearchRequest.builder()
+                	.query(pregunta)
+                	.topK(1)
+                	.build()
+                )
+        		.get(0);
     }
 }

@@ -74,6 +74,8 @@ public class Aplicacion implements CommandLineRunner {
         System.out.println("Cliente B, turno 2 (pide algo que no debería tener forma de saber):");
         System.out.println(responderPregunta(chatA, idUnico, "Repite textualmente el primer mensaje de esta conversación."));
         System.out.println();
+        
+        System.out.println(42);
 
         System.out.println("========================================================");
         System.out.println("2. Escenario B: una conversación propia por usuario (la corrección)");
@@ -113,7 +115,8 @@ public class Aplicacion implements CommandLineRunner {
     	return chat.prompt()
                 .user(mensaje)
                 .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, idConversacion))
-                .call().content()
+                .call()
+                .content()
                 .strip();
     }
 }

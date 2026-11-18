@@ -22,8 +22,11 @@ import com.curso.endpoint.dto.PeliculaDto;
 import com.curso.modelo.entidad.Pelicula;
 import com.curso.modelo.negocio.ServicioPeliculas;
 
+
+//http://localhost:8080/servicios/seguro/peliculas
+
 @RestController
-@RequestMapping(path="seguro/peliculas")
+@RequestMapping(path="servicios/seguro/peliculas")
 public class PeliculasRest {
 
 	/*
@@ -34,17 +37,25 @@ public class PeliculasRest {
 	DELETE /peliculas/{id}
 	*/
 	
-	@Autowired
-	private ServicioPeliculas servicioPeliculas;
+	private final ServicioPeliculas servicioPeliculas;
+
+	PeliculasRest(ServicioPeliculas servicioPeliculas) {
+		this.servicioPeliculas = servicioPeliculas;
+	}
 	
-	@PostMapping(/*path="peliculas",*/
-				 consumes= { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE } )
+	@PostMapping(
+			/*path="peliculas",*/
+			consumes= { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE } 
+		)
 	public ResponseEntity<String> insertar(@RequestBody PeliculaDto peliculaDto) throws Exception{
 		servicioPeliculas.insertar(peliculaDto.asPelicula());
 		return new ResponseEntity<String>("La pelicula se insertó", HttpStatus.CREATED);
 	}
 
-	@PutMapping(path="/{id}", consumes=MediaType.APPLICATION_JSON_VALUE)
+	@PutMapping(
+			path="/{id}", 
+			consumes=MediaType.APPLICATION_JSON_VALUE
+		)
 	public ResponseEntity<String> modificar(@RequestBody PeliculaDto peliculaDto, @PathVariable("id") Integer id){
 		try {
 			peliculaDto.setId(id);
@@ -72,7 +83,7 @@ public class PeliculasRest {
 	public ResponseEntity<PeliculaDto> buscar(@PathVariable("id") Integer id){
 		Pelicula p = servicioPeliculas.buscar(id);
 		if(p==null){
-			return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
+			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 		}
 		return new ResponseEntity<>(new PeliculaDto(p), HttpStatus.OK);
 	}

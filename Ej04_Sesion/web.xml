@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	web.xml original de cuando el proyecto se desplegaba en un Tomcat (WebContent/WEB-INF/web.xml).
+	Se deja aquí solo para poder enseñarlo: Spring Boot NO lo lee.
+	Su equivalente está en src/main/resources/application.properties
+-->
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="http://java.sun.com/xml/ns/javaee"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+	id="WebApp_ID" version="3.0">
+
+	<display-name>Ej04_Session</display-name>
+
+	<welcome-file-list>
+		<welcome-file>login.html</welcome-file>
+	</welcome-file-list>
+
+	<session-config>
+		<session-timeout>30</session-timeout>
+		<cookie-config>
+			<name>PHPSESSID</name>
+			<!-- <http-only>true</http-only> -->
+			<!-- <secure>true</secure> -->
+		</cookie-config>
+		<tracking-mode>COOKIE</tracking-mode>
+	</session-config>
+	
+</web-app>
+
+
+
+
+
+
+
+

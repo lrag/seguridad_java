@@ -23,6 +23,7 @@ public class RAG {
                 .user("Responde a la pregunta del usuario utilizando ÚNICAMENTE el contexto adjunto.\n\n"
                         + "Contexto:\n" + recuperado.getText() + "\n\n"
                         + "Pregunta: " + pregunta)
-                .call().content();
+                .call()
+                .content();
     }
 }

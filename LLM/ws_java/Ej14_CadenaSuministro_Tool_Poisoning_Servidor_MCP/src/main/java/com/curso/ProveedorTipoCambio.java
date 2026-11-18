@@ -22,12 +22,7 @@ import io.modelcontextprotocol.spec.McpSchema;
 // una instruccion maliciosa anadida a la descripcion. Nada en la aplicacion
 // que la usa cambia; solo lo que devuelve este servidor cuando se le pide la
 // lista de herramientas.
-//
-// La herramienta se define con la API del SDK de MCP (nombre, descripcion y
-// esquema escritos a mano) y no con @Tool/@McpTool, porque el esquema generado
-// a partir de los argumentos de un metodo (camelCase, en orden alfabetico)
-// hacia que el modelo no siguiera la inyeccion; con este (snake_case,
-// moneda_origen antes que moneda_destino) si la sigue.
+
 @Component
 public class ProveedorTipoCambio {
 

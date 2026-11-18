@@ -84,6 +84,7 @@ public class Aplicacion implements CommandLineRunner {
     public void run(String... args) {
         ChatClient chat = chatClientBuilder.build();
 
+        /*
         System.out.println("========================================================");
         System.out.println("1. Variando el tamaño de la entrada, con la misma pregunta y el mismo límite de salida");
         System.out.println();
@@ -99,7 +100,8 @@ public class Aplicacion implements CommandLineRunner {
         System.out.println("Párrafo repetido 100 veces:");
         medir(chat, PARRAFO.repeat(100) + "\n\n" + PREGUNTA, 30);
         System.out.println();
-
+        */
+        
         System.out.println("========================================================");
         System.out.println("2. Variando el límite de salida solicitado, con la misma entrada corta");
         System.out.println();

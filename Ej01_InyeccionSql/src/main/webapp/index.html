@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Inyección SQL</title>
+	<link rel="stylesheet" href="css/bootstrap.css">
+</head>
+<body class="bg-light">
+
+	<div class="container py-5">
+
+		<div class="text-center text-success mb-5">
+			<h1>Inyección SQL</h1>
+			<p class="text-muted">El mismo login atacado de distintas formas, de peor a mejor defensa</p>
+		</div>
+
+		<div class="row justify-content-center">
+			<div class="col-md-8">
+				<div class="list-group shadow-sm">
+
+					<a href="01_loginInyeccionSQL.html" class="list-group-item list-group-item-action">
+						<h5 class="mb-1">1. Inyección de SQL en statements</h5>
+						<small class="text-muted">La consulta se construye concatenando lo que escribe el usuario</small>
+					</a>
+
+					<a href="02_loginInyeccionESCAPE.html" class="list-group-item list-group-item-action">
+						<h5 class="mb-1">2. Tratamiento (escape) de la entrada</h5>
+						<small class="text-muted">Se escapan los caracteres peligrosos con ESAPI antes de concatenar</small>
+					</a>
+
+					<a href="03_loginInyeccionValidacion.html" class="list-group-item list-group-item-action">
+						<h5 class="mb-1">3. Validación (lista blanca) de la entrada</h5>
+						<small class="text-muted">Solo se aceptan valores que cumplen un patrón permitido</small>
+					</a>
+
+					<a href="04_loginInyeccionPreparedStatement.html" class="list-group-item list-group-item-action">
+						<h5 class="mb-1">4. Prepared statements</h5>
+						<small class="text-muted">Consulta parametrizada: los datos nunca forman parte del SQL</small>
+					</a>
+
+					<a href="05_loginInyeccionORM.html" class="list-group-item list-group-item-action">
+						<h5 class="mb-1">5. Inyección ORM</h5>
+						<small class="text-muted">También se puede inyectar en HQL/JPQL si se concatena</small>
+					</a>
+
+				</div>
+			</div>
+		</div>
+
+	</div>
+
+</body>
+</html>

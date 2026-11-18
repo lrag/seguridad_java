@@ -18,12 +18,12 @@ $(function () {
 	}).done(function (respuesta) {
 		sessionStorage.setItem('jwt', respuesta.token);
 
-		//quitamos el codigo de la barra de direcciones, ya no sirve para nada (de un solo uso)
+		//quitamos el código de la barra de direcciones, ya no sirve para nada (de un solo uso)
 		history.replaceState(null, '', window.location.pathname);
 
 		mostrarEstado('Autenticado correctamente. Token guardado en sessionStorage. Redirigiendo en 5 segundos.', 'success');
 
-		//a los 5 segundos pasamos a la pagina de inicio
+		//a los 5 segundos pasamos a la página de inicio
 		setTimeout(function () {
 			window.location.href = 'inicio.html';
 		}, 5000);

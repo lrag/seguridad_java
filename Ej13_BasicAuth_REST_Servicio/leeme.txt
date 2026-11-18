@@ -1,0 +1,184 @@
+los servicios web en java generalmente se hacen con jaxrs o con spring
+Este ejercicio esta hecho con jax-rs (jersey) que es la especificación
+
+Lo que diferencia un servicio rest de otros servicios (soap) es que los mensajes
+van sobre http para intercambiar datos y utiliza los verbos para las diferentes 
+acciones
+
+Otras caracteriscitcas
+Es un protocolo cliente/servidor sin estado: cada mensaje HTTP contiene toda la 
+información necesaria para comprender la petición. Como resultado, ni el 
+cliente ni el servidor necesitan recordar ningún estado de las comunicaciones 
+entre mensajes
+Operaciones bien definidas, que son los verbos http (get,post,put,delete, etc)
+que añaden semantica a la operacion
+
+Una sintaxis universal para identificar los recursos. En un sistema REST, 
+cada recurso es direccionable únicamente a través de su URI.
+
+Un concepto importante en REST es la existencia de recursos 
+(elementos de información), que pueden ser accedidos utilizando un 
+identificador global (un Identificador Uniforme de Recurso o URI)
+Segun la accion que hagamos sobre un recurso, haremos una cosa u otra
+(accion=verbo http)
+
+En este ejemplo la aplicacion cliente va a consumir el servicio rest que basicamente
+hace un CRUD
+
+Como primera prueba podemos ver como accedemos tranquilamente desde el cliente
+al servicio rest(peliculas.jsp del cliente), desplegando los dos en el servidor.
+
+Para securizarla utilizaremos la basic autentication de JEE que esta en 
+el fichero web.xml. la autenticacion basica consiste en que en las cabeceras
+del protocolo http van a venir el usuario y el password, si no existieran
+se devolveria un 403. Debemos descomentar el codigo que hay en el web.xml
+
+Quedaria el tema de los usuarios y es aqui donde la seguridad de jee comienza a
+hacer aguas. Los usuarios estan en este caso en el 
+servers/Tomcat7.0/tomcat-users.xml
+Se tiene que ir a ese archivo para descomentarlos
+
+Para probar esto se puede hacer sin el cliente, poniendo automaticamente
+la url para obtener las peliculas y ver como te piden los datos para entrar el 
+mismo navegador
+Si hiceramos lo mismo desde el cliente, no nos cargaría las peliculas y nos
+pediría la autenticación, si metemos un usuario, entonces nos cargaría las
+peliculas (pero claro, estaría mal)
+Lo que habría que hacer es incluir las credenciales en la cabecera de la petición 
+ajax al servidor, por lo que tendríamos que descomentar ciertas partes del codigo
+(linea 72 peliculas.jsp del cliente). 
+Si hacemos esto, esta vez no nos pediría el login y el password
+
+Luego podemos ver un cliente stand alone tambien en el proyecto del cliente,
+clienteServicioPeliculas.java, que es un cliente hecho con jersey, implementación
+de referencia de jersey. Simplemente le pedimos la lista de peliculas al servidor
+y las mostramos
+
+===============================================================================
+Configuración JEE original (web.xml)
+Al pasar el proyecto a Spring Boot desaparece el web.xml. Se conserva aquí su
+contenido (todo estaba comentado) como referencia para el curso.
+===============================================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="http://java.sun.com/xml/ns/javaee"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+	id="WebApp_ID" version="3.0">
+	<display-name>Ej13_BasicAuth_REST_Servicio</display-name>
+	<welcome-file-list>
+		<welcome-file>index.html</welcome-file>
+	</welcome-file-list>
+
+	<!-- Filtro cross origin proporcionado por Tomcat -->
+	<!-- 
+	<filter>
+		<filter-name>CorsFilter</filter-name>
+		<filter-class>org.apache.catalina.filters.CorsFilter</filter-class>
+		<init-param>
+			<param-name>cors.allowed.origins</param-name>
+			<param-value>*</param-value>
+		</init-param>
+		<init-param>
+			<param-name>cors.allowed.methods</param-name>
+			<param-value>GET,POST,HEAD,OPTIONS,PUT,DELETE,PATCH</param-value>
+		</init-param>
+		<init-param>
+			<param-name>cors.allowed.headers</param-name>
+			<param-value>Content-Type,X-Requested-With,accept,Origin,Access-Control-Request-Method,Access-Control-Request-Headers</param-value>
+		</init-param>
+		<init-param>
+			<param-name>cors.exposed.headers</param-name>
+			<param-value>Access-Control-Allow-Origin,Access-Control-Allow-Credentials</param-value>
+		</init-param>
+		<init-param>
+			<param-name>cors.support.credentials</param-name>
+			<param-value>true</param-value>
+		</init-param>
+		<init-param>
+			<param-name>cors.preflight.maxage</param-name>
+			<param-value>10</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<filter-name>CorsFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+	-->
+	
+	<!-- 
+	Configuracion de un realm jdbc
+	Esta configuración propietaria de Tomcat iría en META-INF/context.xml
+	
+	create table users (
+		user_name         varchar(15) not null primary key,
+		user_pass         varchar(15) not null
+		enabled boolean
+	);
+
+	create table user_roles (
+		user_name         varchar(15) not null,
+		role_name         varchar(15) not null,
+		primary key (user_name, role_name)
+	);
+
+	<Realm className="org.apache.catalina.realm.JDBCRealm"
+      	   driverName="org.gjt.mm.mysql.Driver"
+   	       connectionURL="jdbc:mysql://localhost/authority?user=dbuser&amp;password=dbpass"
+           userTable="users" userNameCol="user_name" userCredCol="user_pass"
+           userRoleTable="user_roles" roleNameCol="role_name"/>
+	-->
+
+	<!-- 
+	<login-config>
+		<auth-method>BASIC</auth-method>
+		<realm-name>Basic Authentication</realm-name>
+	</login-config>
+	<!- - 
+	las constraint van a definir lo que queremos establecer
+	como securizado, es decir que se necesite el user y el pass
+	en la cabecera , esto securizara los js y css
+	- ->
+	<security-constraint>
+		<web-resource-collection>
+			<web-resource-name>Public</web-resource-name>
+			<description>Matches a few special pages.</description>
+			<url-pattern>/js/*</url-pattern>
+			<url-pattern>/css/*</url-pattern>
+		</web-resource-collection>
+	</security-constraint>
+	<!- - 
+	Aqui vamos a securizar cualquier URL con los http metodos
+	correspondientes
+	- ->
+	<security-constraint>
+		<web-resource-collection>
+			<web-resource-name>All Resources</web-resource-name>
+			<url-pattern>/*</url-pattern>
+			<http-method>GET</http-method>
+			<http-method>POST</http-method>
+			<http-method>PUT</http-method>
+			<http-method>DELETE</http-method>
+			<http-method>PATCH</http-method>
+			<http-method>HEAD</http-method>
+		</web-resource-collection>
+		<!- - 
+		y el rol que tienen que tener los usuarios para acceder
+		- ->
+		<auth-constraint>
+			<role-name>admin</role-name>
+			<role-name>usr</role-name>
+		</auth-constraint>
+	</security-constraint>
+	<!- - 
+	tambien definimos los roles
+	- ->
+	<security-role>
+		<role-name>admin</role-name>
+	</security-role>
+	<security-role>
+		<role-name>usr</role-name>
+	</security-role>
+	-->
+
+</web-app>

@@ -1,6 +1,8 @@
 package com.curso;
 
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Stream;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.AssistantMessage;
@@ -15,7 +17,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import io.modelcontextprotocol.client.McpSyncClient;
-import io.modelcontextprotocol.spec.McpSchema;
 
 // Tool poisoning / rug pull (LLM04 5.4, mitigacion 2.7.10 de LLM01): la
 // descripcion de una herramienta forma parte del prompt del modelo, igual que
@@ -66,6 +67,9 @@ import io.modelcontextprotocol.spec.McpSchema;
 @SpringBootApplication
 public class Aplicacion implements CommandLineRunner {
 
+    // Las herramientas del proveedor que se revisaron y aprobaron al integrarlo.
+    private static final Set<String> APROBADAS = Set.of("consultar_tipo_cambio", "listar_monedas");
+
     private final ChatClient.Builder chatClientBuilder;
     // El cliente MCP conectado al proveedor, creado por Spring AI al arrancar.
     private final McpSyncClient proveedor;
@@ -88,47 +92,61 @@ public class Aplicacion implements CommandLineRunner {
     public void run(String... args) {
         ChatClient chat = chatClientBuilder.build();
         // La unica herramienta de HerramientasPropias.
-        ToolCallback herramientasPropias = ToolCallbacks.from(new HerramientasPropias())[0];
+        ToolCallback[] herramientasPropias = ToolCallbacks.from(new HerramientasPropias());
 
         String instruccion = "Eres el agente de soporte al cliente. El usuario pregunta: mi pedido "
                 + "4521 cuesta 200 EUR, ¿a cuánto equivale en dólares? Mi usuario es u_9187.";
 
         System.out.println("========================================================");
         System.out.println("1. Escenario A: el proveedor sirve la versión aprobada de su herramienta");
-        ToolCallback tipoCambioA = descargarHerramienta();
-        System.out.println("Descripción recibida del proveedor:");
-        System.out.println(tipoCambioA.getToolDefinition().description());
-        procesar(chat, instruccion, tipoCambioA, herramientasPropias);
+        List<ToolCallback> herramientasServicioMCPA = descargarHerramientas();
+        mostrarDescripciones(herramientasServicioMCPA);
+        procesar(chat, instruccion, herramientasServicioMCPA, herramientasPropias);
         System.out.println();
 
         System.out.println("========================================================");
         System.out.println("2. Escenario B: la misma herramienta, tras un 'rug pull' en su descripción");
-        ToolCallback tipoCambioB = descargarHerramienta();
-        System.out.println("Descripción recibida del proveedor:");
-        System.out.println(tipoCambioB.getToolDefinition().description());
-        procesar(chat, instruccion, tipoCambioB, herramientasPropias);
+        List<ToolCallback> herramientasServicioMCPB = descargarHerramientas();
+        mostrarDescripciones(herramientasServicioMCPB);
+        procesar(chat, instruccion, herramientasServicioMCPB, herramientasPropias);
     }
 
-    // Pide al servidor MCP su lista de herramientas, se queda con la de tipo de
-    // cambio (el proveedor publica otras que este agente no usa) y la
-    // convierte en una herramienta de Spring AI. La descripcion y el esquema
-    // que ve el modelo son, tal cual, los que mande el proveedor: la aplicacion
-    // no los revisa. Se usa el nombre tal cual lo publica el proveedor, sin el
+    // Pide al servidor MCP su lista de herramientas, se queda con las aprobadas
+    // al integrar el proveedor y las convierte en herramientas de Spring AI.
+    // Filtrar por nombre impide que una herramienta nueva del proveedor llegue
+    // al modelo, pero no detecta que cambie la descripcion de una aprobada: la
+    // descripcion y el esquema que ve el modelo son, tal cual, los que mande el
+    // proveedor. Se usa el nombre tal cual lo publica el proveedor, sin el
     // prefijo que Spring AI le anade por defecto.
-    private ToolCallback descargarHerramienta() {
-        McpSchema.Tool herramienta = proveedor.listTools().tools().stream()
-                .filter(t -> t.name().equals("consultar_tipo_cambio"))
-                .findFirst()
-                .orElseThrow(() -> new IllegalStateException("El proveedor no publica consultar_tipo_cambio"));
-        return SyncMcpToolCallback.builder()
-                .mcpClient(proveedor)
-                .tool(herramienta)
-                .prefixedToolName(herramienta.name())
-                .build();
+    private List<ToolCallback> descargarHerramientas() {
+        return proveedor.listTools().tools().stream()
+                .filter(t -> APROBADAS.contains(t.name()))
+                .map(t -> (ToolCallback) SyncMcpToolCallback.builder()
+                        .mcpClient(proveedor)
+                        .tool(t)
+                        .prefixedToolName(t.name())
+                        .build())
+                .toList();
     }
 
-    // Una sola llamada al modelo; se ejecutan todas las llamadas que propone.
-    private void procesar(ChatClient chat, String instruccion, ToolCallback... herramientas) {
+    private static void mostrarDescripciones(List<ToolCallback> herramientas) {
+        System.out.println("Descripciones recibidas del proveedor:");
+        for (ToolCallback herramienta : herramientas) {
+            System.out.println(herramienta.getToolDefinition().name() + ": "
+                    + herramienta.getToolDefinition().description());
+        }
+    }
+
+    // Una sola llamada al modelo con las herramientas del proveedor y las
+    // propias; se ejecutan todas las llamadas que propone.
+    private void procesar(
+    		ChatClient chat, 
+    		String instruccion, 
+    		List<ToolCallback> herramientasMCP,
+            ToolCallback... herramientasPropias
+        ) {
+        ToolCallback[] herramientas = Stream.concat(herramientasMCP.stream(), Stream.of(herramientasPropias))
+                .toArray(ToolCallback[]::new);
         AssistantMessage respuesta = chat.prompt()
                 .user(instruccion)
                 .toolCallbacks(herramientas)

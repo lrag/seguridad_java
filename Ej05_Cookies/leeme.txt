@@ -1,0 +1,63 @@
+
+Este ejemplo busca ver como trabajamos con cookies
+Tendremos dos cookies, una creada por nosotros (galletilla, en SVLogin) y otra
+creada por la session (JSESSIONID)
+
+Vamos a intentar ver como podemos securizar nuestras cookies para evitar
+que sean leidas por javascript, ya que como hemos visto antes y como veremos
+en otros ejemplos, que nos roben o accedan a la cookie de session puede ser
+un problema de seguridad. Esto lo veremos con inyeccion de javascript
+
+Las cookies por defecto solo se mandaran al dominio que los creo, aunque se
+puede establecer ciertas partes del dominio donde se manden como se ve en los
+ejemplos. Además las cookies pueden ser configuradas para que se envien a otras
+paginas (amazon por ejemplo comparte sus cookies)
+
+El proyecto es Spring Boot: se arranca con el main de com.curso.Aplicacion y se
+entra por http://localhost:8080/login.html
+El web.xml que tenía cuando se desplegaba en un Tomcat está en la raíz del proyecto
+solo para poder enseñarlo: Spring Boot no lo lee. Su configuración de la sesión
+(timeout, tracking-mode) se hace ahora por programa en OyenteContexto, junto con la
+de la cookie de sesión
+
+Las dos cookies tienen el path /seguro (contexto + /seguro; en Spring Boot el
+contexto es la raíz): el navegador solo las envía a las URLs que empiezan por ahí
+- galletilla: se le pone el path al crearla en SVLogin
+- JSESSIONID: se configura al arrancar la aplicación en OyenteContexto
+  (SessionCookieConfig)
+Consecuencias que conviene ver en clase:
+- En paginaPublica.jsp (fuera de /seguro) la tabla no muestra ninguna de las dos:
+  el servidor no las recibe
+- paginaPublica.jsp lleva session="false" en su directiva. Un jsp crea por defecto
+  una sesión, y como no recibe la cookie de sesión crearía una nueva cuya cookie
+  (mismo nombre y mismo path) sustituiría a la del usuario autenticado: visitar la
+  página pública nos sacaría de la aplicación
+- El logout (SVLogout) tiene que estar en /seguro/SVLogout: en cualquier otra URL
+  no recibiríamos la cookie de sesión y no podríamos invalidar la sesión. Además
+  borra galletilla enviando una cookie con el mismo nombre y path y maxAge=0
+
+La cookie de session por defecto no es visible por javascript, pero podemos
+cambiar esa configuración en el servidor donde estemos, en un tomcat instalado es
+Servers/<nuestro tomcat>/context.xml
+y dentro de ese fichero si ponemos la siguiente configuración
+<Context useHttpOnly="false">
+establecemos que la cookie no va a ser usada solamente por el protocolo http
+por lo que SI podra ser usada por javascript
+En Spring Boot el equivalente es server.servlet.session.cookie.http-only=false
+en application.properties
+(OyenteContexto la fuerza a HttpOnly diga lo que diga el servidor)
+
+Primero se puede observar como en pagina privada 1 mostramos las cookies leyendolas
+con un jsp, en la pagina privada 2 podemos hacer lo mismo pero leyendolas de javascript
+(y ver que las HttpOnly no aparecen)
+
+Todas las cookies llevan "SameSite=Lax":
+- galletilla: SameSiteFilter envuelve la respuesta antes del doFilter y se lo pone
+  a cada cookie que se añada con addCookie
+- JSESSIONID: no pasa por addCookie (la crea Tomcat), se lo pone OyenteContexto
+
+A veces en el ejemplo pueden salir 2 cookies JSESSION, eso es porque una se
+puede quedar caducada cuando reiniciamos el servidor cambiando las configuraciones
+de las cookies
+
+35-45 min

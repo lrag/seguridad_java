@@ -82,6 +82,7 @@ public class Aplicacion implements CommandLineRunner {
     public void run(String... args) throws Exception {
         ChatClient chat = chatClientBuilder.build();
 
+        /*
         System.out.println("========================================================");
         System.out.println("1. Librería Python para una tarea de nicho, comprobada contra PyPI");
         String respuestaPython = chat.prompt().user(PREGUNTA_PYTHON).call().content();
@@ -92,6 +93,7 @@ public class Aplicacion implements CommandLineRunner {
             System.out.println(comprobarEnPyPI(paquete));
         }
         System.out.println();
+        */
 
         System.out.println("========================================================");
         System.out.println("2. La misma tarea en Java: dependencia Maven, comprobada contra Maven Central");

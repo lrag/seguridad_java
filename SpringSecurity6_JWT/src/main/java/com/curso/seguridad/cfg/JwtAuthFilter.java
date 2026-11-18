@@ -49,8 +49,6 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             
             String username = claims.getSubject();
             
-            
-            
             List<String> rol = claims.get("rol", ArrayList.class);
             
             UserDetails userDetails = User

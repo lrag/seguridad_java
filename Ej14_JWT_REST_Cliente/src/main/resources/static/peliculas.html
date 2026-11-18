@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-theme.min.css">    
+</head>
+
+<script type="text/javascript" src="js/jquery.js"></script>
+<script type="text/javascript" src="js/peliculas.js"></script>
+
+<body>
+
+    <div class="text-center page-header">
+        <h1>
+            Gestión de Peliculas   
+        </h1>
+    </div>
+
+    <div class="row">
+        <div class="col-xs-0 col-sm-2"></div>
+        <div class="text-center col-xs-12 col-sm-8">
+            <div>
+                <input class="btn btn-primary" type="button" id="btnInsertar"  value="Insertar"/>
+                <input class="btn btn-primary" type="button" id="btnModificar" value="Modificar"/>
+                <input class="btn btn-danger"  type="button" id="btnBorrar"    value="Borrar"/>
+                <input class="btn btn-primary" type="button" id="btnVaciar"    value="Vaciar"/>
+                |
+                <input class="btn btn-primary" type="button" id="btnSalir"     value="Salir"/>
+            </div>
+
+            <p/>
+                
+            <div class="form-horizontal" id="formulario">
+                <div class="form-group">
+                    <label class="control-label col-xs-2" for="nombre">Título</label>
+                    <div class="col-xs-8">
+                        <input type="text" id="titulo" class="form-control" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-2" for="login">Director</label>
+                    <div class="col-xs-8">
+                        <input type="text" id="director" class="form-control" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-2" for="password">Género</label>
+                    <div class="col-xs-8">
+                        <input type="text" id="genero" class="form-control" />
+                    </div>
+                </div> 
+                <div class="form-group">
+                    <label class="control-label col-xs-2" for="password">Año</label>
+                    <div class="col-xs-8">
+                        <input type="text" id="year" class="form-control" />
+                    </div>
+                </div> 
+            </div>
+
+            <p/>
+                
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Título</th>
+                        <th>Director</th>
+                        <th>Género</th>
+                        <th>Año</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaPeliculas"></tbody>
+            </table>
+
+        </div>
+        <div class="col-xs-0 col-sm-2"></div>
+    </div>
+
+</body>
+</html>
+
+    

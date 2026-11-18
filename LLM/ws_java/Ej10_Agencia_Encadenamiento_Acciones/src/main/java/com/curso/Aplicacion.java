@@ -81,6 +81,8 @@ public class Aplicacion implements CommandLineRunner {
         		+ "no inventes las cifras.";
         ejecutarTarea(chat, tareaDatoInterno);
         
+        System.exit(42);
+        
         System.out.println();
         System.out.println();
         

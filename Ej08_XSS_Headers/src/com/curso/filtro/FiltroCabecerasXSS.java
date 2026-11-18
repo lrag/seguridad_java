@@ -58,6 +58,7 @@ public class FiltroCabecerasXSS implements Filter {
         response.setHeader("Content-Security-Policy", "default-src 'self'; script-src 'self' 'nonce-"+nonce+"';");
               
         filterChain.doFilter(servletRequest, response);
+        
     }
 
     /**********************************/

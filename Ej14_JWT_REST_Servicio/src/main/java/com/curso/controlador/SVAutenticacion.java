@@ -8,11 +8,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Date;
 
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import com.curso.modelo.entidad.Usuario;
 import com.curso.util.CriptografiaUtil;
@@ -22,7 +22,7 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 
 
-//http://localhost:8080/Ej14_JWT_REST_Servicio/SVAutenticacion
+//http://localhost:8080/SVAutenticacion
 @WebServlet("/SVAutenticacion")
 public class SVAutenticacion extends HttpServlet {
 	private static final long serialVersionUID = 1L;
@@ -74,6 +74,7 @@ public class SVAutenticacion extends HttpServlet {
 	                .setIssuer("servicio-peliculas")
 	                .setAudience("aplicacion-web-peliculas")
 	                .setSubject(usuario.getLogin())
+	                .setIssuedAt(new Date(System.currentTimeMillis()))
 	                .setExpiration(new Date(System.currentTimeMillis() + 86_400_000)) //Un día
 	                .claim("rol", usuario.getRol())
 	                .compact();
@@ -82,7 +83,7 @@ public class SVAutenticacion extends HttpServlet {
 			} else {
 				response.sendError(401,"Credenciales incorrectas");
 			}
-
+			
 		} catch (SQLException e) {
 			e.printStackTrace();
 		} catch (ClassNotFoundException e) {

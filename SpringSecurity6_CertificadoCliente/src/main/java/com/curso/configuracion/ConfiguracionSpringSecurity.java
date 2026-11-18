@@ -57,7 +57,7 @@ public class ConfiguracionSpringSecurity {
             }
             //Lo que devolvamos será el userName
             return dn; // O retornar un fallback
-        };        
+        };  
         
         http.authorizeHttpRequests(auth -> auth
                 .anyRequest().authenticated()

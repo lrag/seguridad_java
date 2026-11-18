@@ -1,12 +1,12 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
-<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>    
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<%@taglib uri="jakarta.tags.core" prefix="c"%>    
     
     
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 	<title>XSS</title>	
     <link rel="stylesheet" href="css/bootstrap.css">
 </head>
@@ -28,7 +28,7 @@
 	<br/>
 
 	<h3 class="text-center">
-		Datos de la película
+		Datos de la pelÃ­cula
 	</h3>
 	
 	<form action="SVPeliculas" method="get">	
@@ -39,7 +39,7 @@
 			<col style="width:25%">
 			<col style="width:75%">
 			<tr>
-				<td>Título:</td>
+				<td>TÃ­tulo:</td>
 				<td>
 					${peliculaSel.titulo}
 				</td>
@@ -57,7 +57,7 @@
 				</td>
 			</tr>	
 			<tr>
-				<td>Año:</td>
+				<td>AÃ±o:</td>
 				<td>
 					${peliculaSel.year}
 				</td>

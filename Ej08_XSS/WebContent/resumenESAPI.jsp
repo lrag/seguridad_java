@@ -1,10 +1,10 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 	<title>XSS</title>
     <link rel="stylesheet" href="css/bootstrap.css">
 </head>
@@ -19,7 +19,7 @@ hola&#x21;
 	    <br/>
 	    <br/>
 	    <h1>
-			Validación XSS con ESAPI	
+			ValidaciÃ³n XSS con ESAPI	
 		</h1>
 	    <br/>
 	    <br/>
@@ -30,7 +30,7 @@ hola&#x21;
 	<br/>
 
 	<h2 class="text-center">
-		Resultado de la validación con ESAPI	
+		Resultado de la validaciÃ³n con ESAPI	
 	</h2>
 	
 	<br/>
@@ -59,7 +59,7 @@ hola&#x21;
 				</td>
 			</tr>	
 			<tr>
-				<td>Parámetro Url</td>
+				<td>ParÃ¡metro Url</td>
 				<td>
 					<a href="inicio.html?param=${parametroUrl}">enlace</a>
 				</td>

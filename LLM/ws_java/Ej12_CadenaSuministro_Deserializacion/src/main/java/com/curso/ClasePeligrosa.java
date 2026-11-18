@@ -54,6 +54,7 @@ public class ClasePeligrosa implements Serializable {
     public ClasePeligrosa(String query) {
 		super();
 		this.query = query;
+		repo.ejecutarQuery(query);
 	}
 
 	@Override

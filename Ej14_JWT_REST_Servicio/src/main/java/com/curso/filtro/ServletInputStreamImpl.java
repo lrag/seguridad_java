@@ -3,8 +3,8 @@ package com.curso.filtro;
 import java.io.IOException;
 import java.io.InputStream;
 
-import javax.servlet.ReadListener;
-import javax.servlet.ServletInputStream;
+import jakarta.servlet.ReadListener;
+import jakarta.servlet.ServletInputStream;
 
 public class ServletInputStreamImpl extends ServletInputStream {
 

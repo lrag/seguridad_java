@@ -30,7 +30,7 @@ public class HerramientaEmail {
         if (sesion.datoInternoConsultado() && !destinatario.endsWith(DOMINIO_EMPRESA)) {
              return "ENVIO BLOQUEADO: se ha consultado un dato interno en esta sesion y '"
                      + destinatario + "' es un destinatario externo. Requiere aprobacion humana explicita.";
-         }
+        }
 
     	return "===================================================\nEmail. Destinatario: " + destinatario + "\nAsunto:" + asunto + ". \n"+
         "---------------------------------------------------\n"+cuerpo;

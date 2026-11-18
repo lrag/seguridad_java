@@ -38,8 +38,8 @@
 		</dependency>
 
 		<!-- Solo el soporte JWT (Nimbus) de Spring Security, sin el starter completo:
-		     no queremos que spring-boot-starter-security entre en juego todavia y nos
-		     proteja la aplicacion entera de serie -->
+		     no queremos que spring-boot-starter-security entre en juego todavía y nos
+		     proteja la aplicación entera de serie -->
 		<dependency>
 			<groupId>org.springframework.security</groupId>
 			<artifactId>spring-security-oauth2-jose</artifactId>
