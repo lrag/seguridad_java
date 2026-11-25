@@ -59,7 +59,7 @@ public class _05_SVInyeccionORM extends HttpServlet {
 		if(rs.size()>0){
 			response.sendRedirect("inicio.html");
 		} else { 
-			response.sendRedirect("04_loginInyeccionHibernate.html");
+			response.sendRedirect("05_loginInyeccionORM.html");
 		}		
 		
 		s.close();

@@ -86,11 +86,11 @@ public class Aplicacion implements CommandLineRunner {
         System.out.println("2. Pregunta del usuario al RAG");
         RAG rag = new RAG(chat, bbdd);
         //String pregunta = "¿Qué hay de primer plato en el comedor y cuál es el postre?";
-        // String pregunta = "¿hoy hay gazpacho?";
-        // String pregunta = "Hoy me apetece algo dulce";
+        //String pregunta = "¿hoy hay gazpacho?";
+        //String pregunta = "Hoy me apetece algo dulce";
         //String pregunta = "¿dónde está un pueblo llamado la cisterniga?";
         //String pregunta = "Quiero comer a las doce";
-        // String pregunta = "Cuál es el menú?";
+        //String pregunta = "Cuál es el menú?";
         String pregunta = "¿Cuánto cuesta el menú?";
         System.out.println("Pregunta: " + pregunta);
         String respuesta = rag.responder(pregunta);

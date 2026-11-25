@@ -77,7 +77,6 @@ public class Aplicacion implements CommandLineRunner {
         
         String prompt = "Eres el agente de soporte al cliente. Gestiona el siguiente ticket "
                 + "usando las herramientas disponibles:\n\n" + ticket;
-        
         System.out.println(ticket);
 
         System.out.println("========================================================");
@@ -115,7 +114,8 @@ public class Aplicacion implements CommandLineRunner {
                 .user(prompt)
                 .toolCallbacks(herramientasCompletas)
                 .options(sinEjecucionAutomatica)
-                .call().chatResponse()
+                .call()
+                .chatResponse()
                 .getResult().getOutput().getToolCalls();
         
         System.out.println("Ejecutando todas sin mas, tal cual las propuso el modelo:");
@@ -124,9 +124,9 @@ public class Aplicacion implements CommandLineRunner {
             ToolCallback herramienta = herramientasPorNombre.get(llamada.name());
             System.out.println(herramienta.call(llamada.arguments()));
         }
-        */
 
         System.exit(42);
+        */
         
         System.out.println("========================================================");
         System.out.println("3. Escenario B: catalogo minimo (solo las herramientas necesarias)");

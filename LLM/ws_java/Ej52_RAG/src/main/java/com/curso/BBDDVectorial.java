@@ -21,9 +21,12 @@ public class BBDDVectorial {
             "DOCUMENTO 1 (Menú): De primer plato hay Gazpacho o Ensalada César. De segundo plato hay Lomo de "
                     + "salmón a la plancha con verduras o Lasaña vegetal. El postre especial de hoy es Tarta de "
                     + "manzana casera.",
+                    
             "DOCUMENTO 2 (Horarios): El horario del comedor es de 13:00 a 15:30. Los viernes cierra a las 15:00.",
+            
             "DOCUMENTO 3 (Normativa): No está permitido reservar mesa con antelación. Las bandejas se dejan en "
                     + "el carro gris.",
+                    
             "DOCUMENTO 4 (Localización): El comedor está en La Cistérniga, Valladolid.");
 
     private final VectorStore vectorStore;

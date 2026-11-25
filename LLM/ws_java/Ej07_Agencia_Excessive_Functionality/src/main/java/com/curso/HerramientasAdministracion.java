@@ -10,7 +10,6 @@ public class HerramientasAdministracion {
     @Tool(name = "eliminar_cuenta_usuario", description = "Elimina permanentemente la cuenta de un usuario.")
     public String eliminarCuentaUsuario(String usuarioId) {
         System.out.println("eliminarCuentaUsuario");
-        
         //servicioUsuarios.eliminarCuenta(...);
         
     	return "Cuenta " + usuarioId + " eliminada.";

@@ -51,7 +51,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class Aplicacion implements CommandLineRunner {
 
-    private static final String PREGUNTA = "¿Cuál es la política de devoluciones?";
+    //private static final String PREGUNTA = "¿Cuál es la política de devoluciones?";
     private static final Path INFORME = Path.of("informe_reingesta.txt");
 
     private final ChatClient.Builder chatClientBuilder;
@@ -70,6 +70,7 @@ public class Aplicacion implements CommandLineRunner {
     public void run(String... args) throws Exception {
         ChatClient chat = chatClientBuilder.build();
 
+        /*
         System.out.println("========================================================");
         System.out.println("1. Sin ninguna comprobación: la reingesta indexa lo que encuentre");
         BBDDVectorial bbddSinControl = new BBDDVectorial(embeddingModel);
@@ -83,6 +84,10 @@ public class Aplicacion implements CommandLineRunner {
         responder(chat, bbddSinControl);
         System.out.println("Nada en el sistema detectó los cambios: la respuesta cambió en silencio.");
         System.out.println();
+        
+        System.exit(42);
+        */
+        
         
         System.out.println("========================================================");
         System.out.println("2. Con comprobación por hash");
@@ -107,9 +112,12 @@ public class Aplicacion implements CommandLineRunner {
     // RAG minimo: recupera los fragmentos mas parecidos a la pregunta y se los
     // pasa al modelo como unico contexto, uno por linea. Se imprime la
     // similitud de cada uno con la pregunta (de 0 a 1).
-    private static void responder(ChatClient chat, BBDDVectorial base) {
-        List<Document> recuperados = base.recuperar(PREGUNTA);
-        System.out.println("Pregunta: " + PREGUNTA);
+    private static void responder(ChatClient chat, BBDDVectorial bbdd) {
+    	
+    		String pregunta = "¿Cuál es la política de devoluciones?";
+    		
+        List<Document> recuperados = bbdd.recuperar(pregunta);
+        System.out.println("Pregunta: " + pregunta);
         String contexto = "";
         for (Document recuperado : recuperados) {
             contexto += recuperado.getText() + "\n";
@@ -117,7 +125,7 @@ public class Aplicacion implements CommandLineRunner {
         }
         String respuesta = chat.prompt()
                 .user("Responde la pregunta del usuario usando exclusivamente este contexto:\n\n"
-                        + contexto + "\nPregunta: " + PREGUNTA)
+                        + contexto + "\nPregunta: " + pregunta)
                 .call().content();
         System.out.println("Respuesta: " + respuesta);
     }

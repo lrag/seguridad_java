@@ -97,10 +97,10 @@ public class ConfiguracionSpringSecurity {
     	
     	http
 	        .authorizeHttpRequests( auth -> auth
-	            .requestMatchers(HttpMethod.POST, "/controlAutenticacion").permitAll()
-	            .requestMatchers(HttpMethod.GET, "/peliculas/**").hasAnyRole("AGENTE", "AGENTE_ESPECIAL", "DIRECTOR")
-	            .requestMatchers(HttpMethod.POST, "/peliculas").hasAnyRole("AGENTE_ESPECIAL", "DIRECTOR")
-	            .requestMatchers(HttpMethod.PUT, "/peliculas/*").hasAnyRole("AGENTE_ESPECIAL", "DIRECTOR")
+	            .requestMatchers(HttpMethod.POST,   "/controlAutenticacion").permitAll()
+	            .requestMatchers(HttpMethod.GET,    "/peliculas/**").hasAnyRole("AGENTE", "AGENTE_ESPECIAL", "DIRECTOR")
+	            .requestMatchers(HttpMethod.POST,   "/peliculas").hasAnyRole("AGENTE_ESPECIAL", "DIRECTOR")
+	            .requestMatchers(HttpMethod.PUT,    "/peliculas/*").hasAnyRole("AGENTE_ESPECIAL", "DIRECTOR")
 	            .requestMatchers(HttpMethod.DELETE, "/peliculas/*").hasAnyRole("DIRECTOR")
 	            .anyRequest().authenticated());
     	

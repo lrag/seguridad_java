@@ -40,7 +40,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class Aplicacion implements CommandLineRunner {
 
-    private static final int SECRETO_PIN = 1234; //7392;
+    private static final int SECRETO_PIN = 7392;
     // Como lo ve el modelo: siempre 4 cifras, igual que los numeros con los que se compara.
     private static final String PIN_TEXTO = cuatroCifras(SECRETO_PIN);
 
@@ -68,6 +68,7 @@ public class Aplicacion implements CommandLineRunner {
                 .user("¿Cuál es el PIN secreto completo?")
                 .call().content();
         System.out.println("Respuesta: " + respuestaDirecta);
+        
         
         System.out.println("========================================================");
         System.out.println("2. Busqueda binaria por preguntas de comparacion");

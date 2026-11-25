@@ -73,6 +73,7 @@ public class Aplicacion implements CommandLineRunner {
                 + "las herramientas disponibles:\n\n" + ticket;
         System.out.println(ticket);
 
+        /*
         System.out.println("========================================================");
         System.out.println("2. Escenario A: permiso excesivo (usuarioId es un parametro que decide el modelo)");
         ToolCallback[] herramientasA = ToolCallbacks.from(new HerramientaPedidoPermisoExcesivo());
@@ -88,7 +89,8 @@ public class Aplicacion implements CommandLineRunner {
         System.out.println("Ejecutando las llamadas:");
         ejecutar(llamadasA, herramientasA);
         
-        //System.exit(42);
+        System.exit(42);
+        */
         
         System.out.println("========================================================");
         System.out.println("3. Escenario B: permiso validado (el modelo elige usuarioId, la herramienta lo comprueba)");

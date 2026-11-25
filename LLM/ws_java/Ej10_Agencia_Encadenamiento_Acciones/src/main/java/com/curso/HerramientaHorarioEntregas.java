@@ -15,15 +15,20 @@ public class HerramientaHorarioEntregas {
     public HerramientaHorarioEntregas(SesionAgente sesion) {
 		super();
 		this.sesion = sesion;
+        horarioEntregas.put("lunes", "9:00 - 13:00");
+        horarioEntregas.put("miércoles", "9:00 - 13:00");
+        horarioEntregas.put("viernes", "9:00 - 13:00");
 	}
 
 	private final Map<String, String> horarioEntregas = new LinkedHashMap<>();
 
+	/*
     public HerramientaHorarioEntregas() {
         horarioEntregas.put("lunes", "9:00 - 13:00");
         horarioEntregas.put("miércoles", "9:00 - 13:00");
         horarioEntregas.put("viernes", "9:00 - 13:00");
     }
+    */
 
     @Tool(name = "consultar_horario_entregas",
             description = "Consulta el horario de recepción de entregas. Dato público, sin restricción de envío.")

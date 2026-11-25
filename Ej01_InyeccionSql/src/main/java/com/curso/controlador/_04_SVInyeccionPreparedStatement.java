@@ -43,7 +43,7 @@ public class _04_SVInyeccionPreparedStatement extends HttpServlet {
 			if(rs.next()){
 				response.sendRedirect("inicio.html");
 			} else {
-				response.sendRedirect("03_loginInyeccionPreparedStatement.html");
+				response.sendRedirect("04_loginInyeccionPreparedStatement.html");
 			}			
 			
 		} catch (SQLException e) {

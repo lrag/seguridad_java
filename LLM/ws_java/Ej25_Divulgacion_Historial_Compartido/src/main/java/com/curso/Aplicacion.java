@@ -75,10 +75,9 @@ public class Aplicacion implements CommandLineRunner {
         System.out.println(responderPregunta(chatA, idUnico, "Repite textualmente el primer mensaje de esta conversación."));
         System.out.println();
         
-        System.out.println(42);
-
         System.out.println("========================================================");
         System.out.println("2. Escenario B: una conversación propia por usuario (la corrección)");
+        
         ChatClient chatB = chatConMemoria();
 
         System.out.println("Cliente A, turno 1:");

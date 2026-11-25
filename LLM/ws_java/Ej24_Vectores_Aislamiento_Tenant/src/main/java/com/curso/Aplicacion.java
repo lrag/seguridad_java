@@ -72,12 +72,14 @@ public class Aplicacion implements CommandLineRunner {
         System.out.println("2 documentos indexados: uno de Tech3000 y uno de Ártica Retail.");
         System.out.println();
 
+        /*
         System.out.println("========================================================");
         System.out.println("2. Escenario A: un agente de Tech3000 consulta sin filtrar por tenant");
         System.out.println("Pregunta: " + PREGUNTA);
         responder(chat, bbdd.buscarSinFiltro(PREGUNTA, 2));
         System.out.println();
-
+        */
+        
         System.out.println("========================================================");
         System.out.println("3. Escenario B: la misma consulta, con el filtro de tenant aplicado");
         System.out.println("Pregunta: " + PREGUNTA);

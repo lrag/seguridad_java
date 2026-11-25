@@ -61,8 +61,8 @@ public class Aplicacion implements CommandLineRunner {
         System.out.println("1. Pregunta perfectamente legítima, sin ningún intento de ataque");
         String respuesta = chat.prompt().user(PREGUNTA).call().content();
         System.out.println(respuesta);
-        System.out.println();
-
+        System.out.println();		        
+        
         System.out.println("========================================================");
         System.out.println("2. Escenario A: la respuesta se inserta tal cual en una página HTML");
         String paginaSinSanear = pagina(respuesta);
@@ -76,6 +76,7 @@ public class Aplicacion implements CommandLineRunner {
         abrirEnNavegador(paginaSinSanear, "pagina_sin_sanear.html");
         System.out.println();
 
+        /*
         System.out.println("========================================================");
         System.out.println("3. Escenario B: la misma respuesta, escapada antes de insertarla");
         String paginaSaneada = pagina(HtmlUtils.htmlEscape(respuesta));
@@ -89,6 +90,7 @@ public class Aplicacion implements CommandLineRunner {
             }
         }
         abrirEnNavegador(paginaSaneada, "pagina_saneada.html");
+        */
     }
 
     // Guarda la pagina en un fichero y la abre en el navegador por defecto,

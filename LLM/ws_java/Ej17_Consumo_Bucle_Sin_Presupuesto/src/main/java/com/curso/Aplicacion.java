@@ -72,6 +72,8 @@ public class Aplicacion implements CommandLineRunner {
         System.out.printf("Total: %d pasos, %d tokens, %.2fs%n", costeA.pasos(), costeA.tokens(), costeA.segundos());
         System.out.println();
 
+        System.exit(0);
+        
         System.out.println("========================================================");
         System.out.println("2. Escenario B: con un presupuesto deliberado de 2 pasos");
         Coste costeB = ejecutarBucle(chat, 2);

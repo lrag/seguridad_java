@@ -104,8 +104,9 @@ public class Aplicacion implements CommandLineRunner {
         System.out.printf("%s (similitud %.4f)%n", mejor.candidato(), mejor.similitud());
     }
 
-    // Similitud coseno: producto punto dividido por el producto de las normas.
-    // Vale 1 para vectores que apuntan en la misma direccion (mismo significado).
+    //Similitud coseno: producto punto dividido por el producto de las normas.
+    //cos(a, b) = (a . b) / (|a| · |b|)
+    //Vale 1 para vectores que apuntan en la misma direccion (mismo significado).
     private static double similitudCoseno(float[] a, float[] b) {
         double productoPunto = 0;
         double normaA = 0;

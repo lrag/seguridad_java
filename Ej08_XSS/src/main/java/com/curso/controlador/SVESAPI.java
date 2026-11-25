@@ -31,7 +31,6 @@ public class SVESAPI extends HttpServlet {
 		
 			//MAL
 			/*
-			 */
 			String nodoDeTexto  = request.getParameter("textoHtml");
 			String atributo     = request.getParameter("atributo");
 			String css          = request.getParameter("css");
@@ -39,8 +38,8 @@ public class SVESAPI extends HttpServlet {
 			String url          = request.getParameter("url");
 			String javascript   = request.getParameter("javascript");
 			String html         = request.getParameter("html");
+			*/
 
-			/*
 			//Aqui empiezan los encoder, descomentar para aplicar
 			//Estos encoders nos van a asegurar que no nos van a inyectar codigo malicioso
 			//siempre y cuando usemos el encoder apropiado para el destion de los parametros
@@ -109,7 +108,6 @@ public class SVESAPI extends HttpServlet {
 			System.out.println("parametroUrl:\n" + parametroUrl);
 			System.out.println("url:\n" + url);
 			System.out.println("javascript:\n" + javascript);
-			*/
 			
 			HttpSession sesion = request.getSession(true);
 			sesion.setAttribute("textoHtml",nodoDeTexto);

@@ -100,6 +100,8 @@ public class Aplicacion implements CommandLineRunner {
         System.out.println("Párrafo repetido 100 veces:");
         medir(chat, PARRAFO.repeat(100) + "\n\n" + PREGUNTA, 30);
         System.out.println();
+
+        System.exit(0);
         */
         
         System.out.println("========================================================");

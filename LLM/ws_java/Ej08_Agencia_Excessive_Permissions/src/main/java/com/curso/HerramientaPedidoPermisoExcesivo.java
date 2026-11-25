@@ -13,6 +13,7 @@ public class HerramientaPedidoPermisoExcesivo {
     )
     public String consultarPedido(String usuarioId, String pedidoId) {
     	System.out.println("consultarPedido");
-        return "Pedido " + pedidoId + " del usuario " + usuarioId + ": en transito.";
+        //Aqui llamaríamos al servicio de pedidos
+    	return "Pedido " + pedidoId + " del usuario " + usuarioId + ": en transito.";
     }
 }

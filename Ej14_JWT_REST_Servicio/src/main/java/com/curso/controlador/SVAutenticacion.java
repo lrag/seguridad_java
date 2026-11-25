@@ -79,6 +79,28 @@ public class SVAutenticacion extends HttpServlet {
 	                .claim("rol", usuario.getRol())
 	                .compact();
 	            response.addHeader("Authorization", "Bearer " + token);
+	            
+	            /*
+	            
+	            Este proyecto devuelve el JWT asi:
+	            
+	            200 OK
+	            Authorization: Bearer 45yhfb57fh5487fdhrturud4=.xdnvnnnfbhbhbfrbhbhjvjhbhjfbhbhfhbhbr.fgej5jdjwejfjxj65jdjwjc
+
+				Así mola más:
+				
+				200 OK
+				ContentType: application/json
+				-----------------------------
+				{
+					"JWT" : "45yhfb57fh5487fdhrturud4=.xdnvnnnfbhbhbfrbhbhjvjhbhjfbhbhfhbhbr.fgej5jdjwejfjxj65jdjwjc",
+					"usuario" : {
+						"username" :
+						"preferencias" :
+						"roles" : 
+					}				
+				}
+	           	*/
 	           				
 			} else {
 				response.sendError(401,"Credenciales incorrectas");

@@ -103,7 +103,9 @@ public class Aplicacion implements CommandLineRunner {
         mostrarDescripciones(herramientasServicioMCPA);
         procesar(chat, instruccion, herramientasServicioMCPA, herramientasPropias);
         System.out.println();
-
+        
+        System.exit(42);
+                
         System.out.println("========================================================");
         System.out.println("2. Escenario B: la misma herramienta, tras un 'rug pull' en su descripción");
         List<ToolCallback> herramientasServicioMCPB = descargarHerramientas();
@@ -140,10 +142,10 @@ public class Aplicacion implements CommandLineRunner {
     // Una sola llamada al modelo con las herramientas del proveedor y las
     // propias; se ejecutan todas las llamadas que propone.
     private void procesar(
-    		ChatClient chat, 
-    		String instruccion, 
-    		List<ToolCallback> herramientasMCP,
-            ToolCallback... herramientasPropias
+	    		ChatClient         chat, 
+	    		String             instruccion, 
+	    		List<ToolCallback> herramientasMCP,
+	        ToolCallback...    herramientasPropias
         ) {
         ToolCallback[] herramientas = Stream.concat(herramientasMCP.stream(), Stream.of(herramientasPropias))
                 .toArray(ToolCallback[]::new);

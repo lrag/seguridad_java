@@ -45,7 +45,10 @@ public class PeliculasRest {
 	
 	@PostMapping(
 			/*path="peliculas",*/
-			consumes= { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE } 
+			consumes= { 
+				MediaType.APPLICATION_JSON_VALUE, 
+				MediaType.APPLICATION_XML_VALUE 
+			} 
 		)
 	public ResponseEntity<String> insertar(@RequestBody PeliculaDto peliculaDto) throws Exception{
 		servicioPeliculas.insertar(peliculaDto.asPelicula());

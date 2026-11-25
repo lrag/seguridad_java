@@ -11,7 +11,7 @@ import javax.servlet.annotation.WebFilter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-//@WebFilter("/*")
+@WebFilter("/*")
 public class FiltroHttps implements Filter {
 	
 	public void destroy() {
@@ -30,7 +30,7 @@ public class FiltroHttps implements Filter {
 			//Esto es adecuado para un api rest: la aplicación cliente debe saber que esto es a travás de HTTPS
 			//httpResponse.setStatus(400);
 			//response.getWriter().append("No se admiten peticiones que no sean https");
-			//return;
+		    //return;
 			//
 			
 			//http://www.tienda.es

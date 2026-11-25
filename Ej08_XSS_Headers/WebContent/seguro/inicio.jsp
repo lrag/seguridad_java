@@ -10,7 +10,6 @@
 
 <script type="text/javascript" src="avisoTimeout.jsp"></script>
 
-
 <script type="text/javascript" nonce="${nonce}">
 
 	function saludar(){

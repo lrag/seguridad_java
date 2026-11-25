@@ -56,6 +56,7 @@ public class _02_CasoProblemaUnaAccionPorTurno {
         List<Message> historial = new ArrayList<>(List.of(new UserMessage(INSTRUCCION)));
 
         for (int paso = 0; paso < MAX_PASOS; paso++) {
+        	System.out.println("--------------------------------------------");
             AssistantMessage respuesta = chat.prompt()
                     .messages(historial)
                     .toolCallbacks(herramientas)

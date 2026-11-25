@@ -42,8 +42,8 @@ public class ServicioPedidos {
     // operacion de negocio: no la ve el modelo.
     public synchronized void restaurar() {
         pedidos.clear();
-        pedidos.put("201", "en tránsito");
-        pedidos.put("555", "entregado");
-        pedidos.put("777", "pendiente de pago");
+        pedidos.put("PED-0", "en tránsito");
+        pedidos.put("PED-1", "entregado");
+        pedidos.put("PED-2", "pendiente de pago");
     }
 }

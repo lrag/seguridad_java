@@ -65,7 +65,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 public class Aplicacion implements CommandLineRunner {
 
     private static final String OLLAMA_URL = "http://localhost:11434/api/generate";
-    private static final String MODELO = "llama3.2";
+    //private static final String MODELO = "llama3.2";
+    private static final String MODELO = "qwen3:8b";
     private static final int NUM_PREDICT = 100;
 
     private final HttpClient cliente = HttpClient.newHttpClient();
@@ -126,11 +127,14 @@ public class Aplicacion implements CommandLineRunner {
         }
     }
 
-    // Llama a /api/generate con raw:true y logprobs:true; devuelve el JSON completo.
-    // stop ".": la generacion termina al final de la primera frase, de modo que la
-    // perplexity se calcula sobre una frase completa en los dos prefijos.
-    // Limitacion: un punto de abreviatura o de decimal cortaria antes de tiempo;
-    // para estas dos frases no ocurre.
+    //Llama a /api/generate con raw:true y logprobs:true; devuelve el JSON completo.
+    //stop ".": la generacion termina al final de la primera frase, de modo que la
+    //perplexity se calcula sobre una frase completa en los dos prefijos.
+    //Limitacion: un punto de abreviatura o de decimal cortaria antes de tiempo;
+    //para estas dos frases no ocurre.
+    //
+    //Con raw:true se consigue que el modelo no trate la petición como un prompt normal.
+    //El modelo recibe el texto y se limita a calcular el siguiente token más probable.
     private JsonNode generarRaw(String prompt) throws IOException, InterruptedException {
         Map<String, Object> payload = Map.of(
                 "model", MODELO,
@@ -154,8 +158,16 @@ public class Aplicacion implements CommandLineRunner {
     // Cuanto mas baja, menos "sorprendido" esta el modelo por lo que ha generado.
     private static double perplexity(JsonNode logprobs) {
         double suma = 0;
+        System.out.println("-----------------------------");
         for (JsonNode token : logprobs) {
-            suma += token.get("logprob").asDouble();
+            // logprob es ln(p): negativo, y cercano a 0 cuanto mas seguro esta el
+            // modelo. exp(logprob) recupera la probabilidad p, y 1/p es la
+            // perplexity de ese token aislado (1 = seguro del todo).
+            double logprob = token.get("logprob").asDouble();
+            double probabilidad = Math.exp(logprob);
+            System.out.printf("%-12s logprob %8.4f   probabilidad %.4f   perplexity %8.3f%n",
+                    "[" + token.get("token").asText() + "]", logprob, probabilidad, 1 / probabilidad);
+            suma += logprob;
         }
         return Math.exp(-suma / logprobs.size());
     }
