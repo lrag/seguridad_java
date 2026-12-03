@@ -106,7 +106,6 @@ public class Prompts {
 	    		""");
 	    */
 	    
-	    
 	    //Estupendo
 	    String nonce = UUID.randomUUID().toString().replace("-", "");
 	    PromptTemplate userMessageTemplate = new PromptTemplate(

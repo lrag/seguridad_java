@@ -1,4 +1,4 @@
-package com.curso;
+package com.curso.modelo.agente;
 
 import java.util.ArrayList;
 import java.util.List;

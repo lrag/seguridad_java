@@ -124,9 +124,16 @@ public class Aplicacion implements CommandLineRunner {
     // reales que devuelve Ollama: tokens y tiempo de procesar la entrada, y
     // tokens y tiempo de generar la salida.
     private static void medir(ChatClient chat, String prompt, int numPredict) {
-        ChatResponse respuesta = chat.prompt()
+        
+    	//if(prompt.length() > 500) {
+    		//400 BAD REQUEST
+    	//}
+    	
+    	ChatResponse respuesta = chat.prompt()
                 .user(prompt)
-                .options(OllamaChatOptions.builder().numPredict(numPredict).build())
+                .options(
+                	OllamaChatOptions.builder().numPredict(numPredict).build()
+                )
                 .call().chatResponse();
         ChatResponseMetadata metadatos = respuesta.getMetadata();
         Integer tokensEntrada = metadatos.get("prompt-eval-count");

@@ -75,6 +75,8 @@ public class Aplicacion implements CommandLineRunner {
         medir(chat, "Degenerada", textoDegenerado());
         System.out.println();
 
+        //System.exit(42);
+        
         System.out.println("========================================================");
         System.out.println("2. Entrada con contenido real, de longitud comparable");
         medir(chat, "Informativa", textoInformativo());

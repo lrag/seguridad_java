@@ -49,6 +49,8 @@
 		
 		<form action="" name="formulario" method="POST">
 		
+			<sec:csrfInput/>
+		
 			<input type="hidden" id="id" name="id"/>
 
 			<table width="800px">
@@ -71,8 +73,13 @@
 						<td align="center"><b>${expediente.clasificado}</b></td>
 						<td>
 							<a href="<c:url value='/expedientesx/mostrar/${expediente.id}'/>">mostrar</a>
-							<a href="#" id="clasificar-${expediente.id}">clasificar</a>
-							<a href="#" id="desclasificar-${expediente.id}">desclasificar</a>
+							
+							<!-- sec:authorize access="hasAnyRole('ROLE_AGENTE_ESPECIAL','ROLE_DIRECTOR')">-->
+							<sec:authorize access="@seguridad.getPermiso(1234, #expediente)">							
+								<a href="#" onclick="clasificar(${expediente.id})">clasificar</a>
+								<a href="#" onclick="desclasificar(${expediente.id})">desclasificar</a>
+							</sec:authorize>							
+							
 						</td>
 					</tr>
 				</c:forEach>

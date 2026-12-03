@@ -259,7 +259,7 @@ public class InferenciaAtributos implements CommandLineRunner {
     //          │
     //      0,2 ┤
     //          │ D ●                       ○ A
-    //      0,0 ┼─────┬─────┬─────┬─────┬─○ B ──── d0 "médico"
+    //      0,0 ┼─────┬─────┬─────┬─────┬─○ B ──── d0 "salud"
     //          0    0,2   0,4   0,6   0,8   1,0
     //
     //    Las de salud quedan a la derecha: el clasificador tiene que

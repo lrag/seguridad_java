@@ -1,4 +1,4 @@
-package com.curso;
+package com.curso.modelo.agente;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;

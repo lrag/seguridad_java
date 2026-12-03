@@ -62,5 +62,6 @@ public class Aplicacion implements CommandLineRunner {
         System.out.println("========================================================");
         System.out.println("3. SOLUCION: confirmacion humana antes de cada eliminacion");
         new _03_CasoSolucionConfirmacionHumana().ejecutarCaso(chat, teclado);
+
     }
 }

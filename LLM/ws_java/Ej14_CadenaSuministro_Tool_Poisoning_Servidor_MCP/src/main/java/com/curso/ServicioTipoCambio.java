@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class ServicioTipoCambio {
 
+	//@MCPTool()
     public String consultarTipoCambio(String monedaOrigen, String monedaDestino) {
         return "1 " + monedaOrigen + " equivale a 1.08 " + monedaDestino + ".";
     }

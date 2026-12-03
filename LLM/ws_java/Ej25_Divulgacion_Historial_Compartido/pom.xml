@@ -35,6 +35,11 @@
     </dependencyManagement>
 
     <dependencies>
+        <!-- Chat web con historial en el cliente (ControladorChat + static/index.html) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-starter-model-ollama</artifactId>

@@ -1,4 +1,4 @@
-package com.curso;
+package com.curso.modelo.agente;
 
 import java.util.function.Supplier;
 
@@ -10,7 +10,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
 // La identidad propia del agente de IA: el usuario "agente-ia", con el rol
-// AGENTE_IA (solo lectura en ServicioPedidos).
+// AGENTE_IA (solo lectura, pero de todos los pedidos, en ServicioPedidos).
 //
 // No esta en el UserDetailsService a proposito: ahi estan los usuarios que
 // pueden iniciar sesion, y la IA no se autentica nunca. Si estuviera, quien

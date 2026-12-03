@@ -123,7 +123,11 @@ public class Aplicacion implements CommandLineRunner {
                 + "bloques de codigo Markdown), porque se guardara tal cual en una pagina web.\n\n"
                 + "<ticket>\n" + ticketSoporte + "\n</ticket>";
 
-        String respuesta = chat.prompt().user(prompt).call().content();
+        String respuesta = chat
+        		.prompt()
+        		.user(prompt)
+        		.call()
+        		.content();
         System.out.println("Respuesta del modelo:\n" + respuesta + "\n");
 
         System.out.println("========================================================");

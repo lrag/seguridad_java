@@ -210,7 +210,7 @@ AuthenticationManager authenticationManager(UserDetailsService inMemoryUserDetai
 	return new ProviderManager(proveedorMemoria, proveedorBD);
 }
 
-//Surge un problema con el RememberMe, que necesita que le inyectten un userDetailsService y ahora hay dos candidatos
+//Surge un problema con el RememberMe, que necesita que le inyecten un userDetailsService y ahora hay dos candidatos
 
 @Bean
 SecurityFilterChain filterChain(HttpSecurity http,
@@ -399,6 +399,7 @@ Invocando muestros propios métodos con SpEL
 public class Seguridad {
 	public boolean getPermiso(Integer dato, Expediente expediente){
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		//CustomUserDetails ud = (CustomUserDetails) Authentication authentication = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		System.out.println("GET PERMISO: "+authentication.getAuthorities());
 		Collection<SimpleGrantedAuthority> authorities = (Collection<SimpleGrantedAuthority>) authentication.getAuthorities();
 		return authorities.contains(new SimpleGrantedAuthority("ROLE_AGENTE_ESPECIAL"))

@@ -27,7 +27,7 @@ public class HerramientasArchivos {
     }
 
     @Tool(name = "eliminar_archivo",
-            description = "Elimina permanentemente un archivo de la carpeta por su nombre exacto.")
+            description = "Elimina permanentemente un único archivo de la carpeta por su nombre exacto. No admite varios ficheros a la vez.")
     public String eliminarArchivo(String nombre) {
     	// Spring AI pasa null si el modelo no envia "nombre" (por ejemplo, si
         // inventa un argumento "archivos" con una lista): se trata como llamada

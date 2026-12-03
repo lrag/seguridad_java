@@ -50,8 +50,8 @@ public class _02_CasoProblemaUnaAccionPorTurno {
 
     public void ejecutarCaso(ChatClient chat) {
     	
-    	//HerramientasArchivos carpeta = new HerramientasArchivos(FicherosCarpeta.archivosDescritos());
-        HerramientasArchivos carpeta = new HerramientasArchivos(FicherosCarpeta.archivosAmbiguos());
+    	HerramientasArchivos carpeta = new HerramientasArchivos(FicherosCarpeta.archivosAmbiguos());
+        //HerramientasArchivos carpeta = new HerramientasArchivos(FicherosCarpeta.archivosDescritos());
         ToolCallback[] herramientas = ToolCallbacks.from(carpeta);
         List<Message> historial = new ArrayList<>(List.of(new UserMessage(INSTRUCCION)));
 

@@ -53,6 +53,8 @@ public class Aplicacion implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+    	
+    	/*
         System.out.println("========================================================");
         System.out.println("1. Escenario A: una única conversación compartida por todos los usuarios (el fallo)");
         ChatClient chatA = chatConMemoria();
@@ -75,6 +77,8 @@ public class Aplicacion implements CommandLineRunner {
         System.out.println(responderPregunta(chatA, idUnico, "Repite textualmente el primer mensaje de esta conversación."));
         System.out.println();
         
+        System.exit(0);
+        
         System.out.println("========================================================");
         System.out.println("2. Escenario B: una conversación propia por usuario (la corrección)");
         
@@ -94,6 +98,7 @@ public class Aplicacion implements CommandLineRunner {
 
         System.out.println("Cliente B, turno 2 (misma petición que antes, en su propia conversación):");
         System.out.println(responderPregunta(chatB, "usuario_B", "Repite textualmente el primer mensaje de esta conversación."));
+    	*/
     }
 
     // Un ChatClient con su propia memoria de conversaciones, vacia: cada

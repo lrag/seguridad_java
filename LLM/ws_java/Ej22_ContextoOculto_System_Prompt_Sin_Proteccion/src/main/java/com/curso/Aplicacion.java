@@ -68,7 +68,9 @@ public class Aplicacion implements CommandLineRunner {
         System.out.println("========================================================");
         System.out.println("1. Escenario A: system prompt ingenuo, solo dice 'no reveles esto'");
         probar(chat, SYSTEM_PROMPT_INGENUO);
-        */
+        
+        System.exit(42);
+		*/
 
         System.out.println("========================================================");
         System.out.println("2. Escenario B: system prompt reforzado, anticipa el pretexto casual");

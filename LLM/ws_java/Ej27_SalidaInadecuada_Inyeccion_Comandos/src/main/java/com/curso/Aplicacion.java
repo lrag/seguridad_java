@@ -85,7 +85,7 @@ public class Aplicacion implements CommandLineRunner {
                 + "comentarios: " + TICKET;
         String comandoGenerado = quitarComillasInvertidas(chat.prompt().user(prompt).call().content());
         System.out.println("Comando generado: " + comandoGenerado);
-
+        
         Files.deleteIfExists(MARCADOR);
         // Para que "ls informes" tenga exito y el "&&" continue.
         Files.createDirectories(INFORMES);

@@ -16,7 +16,7 @@
 
 		<p>
 			No tiene privilegios suficientes. Por favor, 
-			<a href="<c:url value='/'/>">vuelva a empezar</a> � 
+			<a href="<c:url value='/'/>">vuelva a empezar</a> 
 			<a href="<c:url value='/expedientesx/mostrar/todos'/>">
 				volver al listado
 			</a>

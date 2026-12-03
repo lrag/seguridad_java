@@ -38,31 +38,3 @@ print("Escrito modelo_falso.pt: parece un checkpoint de PyTorch cualquiera")
 print("\n2. Cargando con torch.load por defecto")
 resultado = torch.load("modelo_falso.pt")
 print(f"Valor devuelto: {resultado}")
-
-print("\n3. Cargando con torch.load(weights_only=False), la opción insegura explícita")
-resultado = torch.load("modelo_falso.pt", weights_only=False)
-print(f"Valor devuelto: {resultado}")
-
-print("\n4. Cargando con torch.load(weights_only=True), la protección real")
-try:
-    resultado = torch.load("modelo_falso.pt", weights_only=True)
-    print(f"Valor devuelto: {resultado}")
-except Exception as error:
-    print(f"Carga bloqueada: {type(error).__name__}")
-
-print("\n==================================================================\n")
-
-print("\n5. Contraste: guardando y cargando tensores reales en formato safetensors")
-pesos_reales = {"capa1.peso": torch.rand(2, 2)}
-save_file(pesos_reales, "modelo_real.safetensors")
-pesos_cargados = load_file("modelo_real.safetensors")
-print(f"Contenido cargado: {pesos_cargados}")
-print("safetensors solo sabe describir tensores: no existe ninguna forma de que")
-print("este fichero ejecute nada al cargarse, sea cual sea su contenido.")
-
-del pesos_cargados
-os.remove("modelo_falso.pt")
-try:
-    os.remove("modelo_real.safetensors")
-except PermissionError:
-    pass  # Windows mantiene el fichero bloqueado por el mapeo en memoria de safetensors

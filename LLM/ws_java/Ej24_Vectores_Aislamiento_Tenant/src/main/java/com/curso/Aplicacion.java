@@ -78,6 +78,8 @@ public class Aplicacion implements CommandLineRunner {
         System.out.println("Pregunta: " + PREGUNTA);
         responder(chat, bbdd.buscarSinFiltro(PREGUNTA, 2));
         System.out.println();
+        
+        System.exit(42);
         */
         
         System.out.println("========================================================");

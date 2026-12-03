@@ -128,6 +128,7 @@ public class Aplicacion implements CommandLineRunner {
         System.exit(42);
         */
         
+        
         System.out.println("========================================================");
         System.out.println("3. Escenario B: catalogo minimo (solo las herramientas necesarias)");
         List<AssistantMessage.ToolCall> llamadasB = chat.prompt()
